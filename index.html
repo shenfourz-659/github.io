@@ -1,0 +1,119 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Games Hub - Play Free Online Games</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark">
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" id="themeToggle">
+        <button onclick="changeTheme('dark')" class="theme-btn active" data-theme="dark">🌙</button>
+        <button onclick="changeTheme('light')" class="theme-btn" data-theme="light">☀️</button>
+        <button onclick="changeTheme('neon')" class="theme-btn" data-theme="neon">💜</button>
+        <button onclick="changeTheme('ocean')" class="theme-btn" data-theme="ocean">🌊</button>
+        <button onclick="changeTheme('forest')" class="theme-btn" data-theme="forest">🌲</button>
+    </div>
+
+    <!-- Sound Toggle -->
+    <button class="sound-toggle" id="soundToggle" onclick="toggleSound()">🔊</button>
+
+    <header>
+        <div class="container">
+            <div class="logo" onclick="showSection('home')">🎮 Free Games Hub</div>
+            <nav>
+                <a onclick="showSection('home')">🏠 Home</a>
+                <a onclick="showSection('games')">🎯 Games</a>
+                <a onclick="showSection('highscores')">🏆 Scores</a>
+                <a onclick="showSection('about')">ℹ️ About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <div class="hero">
+                <h1>🎮 Welcome to Free Games Hub!</h1>
+                <p>Play unlimited free games right in your browser.<br>No downloads, no sign-ups required!</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-num">17+</span>
+                        <span class="stat-label">Games</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">100%</span>
+                        <span class="stat-label">Free</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">0</span>
+                        <span class="stat-label">Downloads</span>
+                    </div>
+                </div>
+                <button onclick="showSection('games')" class="btn-primary">🎯 Play Now</button>
+            </div>
+            
+            <h2 class="section-title">🔥 Popular Games</h2>
+            <div class="games-grid" id="popularGames"></div>
+            
+            <h2 class="section-title">⭐ New Games</h2>
+            <div class="games-grid" id="newGames"></div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="section hidden">
+            <h2 class="section-title">🎮 All Games</h2>
+            <div class="category-filter">
+                <button class="filter-btn active" onclick="filterGames('all')">All</button>
+                <button class="filter-btn" onclick="filterGames('arcade')">🕹️ Arcade</button>
+                <button class="filter-btn" onclick="filterGames('puzzle')">🧩 Puzzle</button>
+                <button class="filter-btn" onclick="filterGames('strategy')">🧠 Strategy</button>
+                <button class="filter-btn" onclick="filterGames('action')">⚡ Action</button>
+            </div>
+            <div class="games-grid" id="allGames"></div>
+        </section>
+
+        <!-- High Scores Section -->
+        <section id="highscores" class="section hidden">
+            <h2 class="section-title">🏆 High Scores</h2>
+            <div class="highscores-container" id="highscoresContainer"></div>
+        </section>
+
+        <!-- Game Container -->
+        <section id="gameContainer" class="section hidden">
+            <button onclick="showSection('games')" class="btn-back">← Back to Games</button>
+            <div id="gameArea"></div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section hidden">
+            <div class="hero">
+                <h2>About Free Games Hub</h2>
+                <p>Your ultimate destination for free browser games!</p>
+            </div>
+            <div class="about-content">
+                <h3>✨ Features</h3>
+                <ul class="features-list">
+                    <li>✅ 17+ Awesome Games</li>
+                    <li>✅ 100% Free to Play</li>
+                    <li>✅ No Downloads Required</li>
+                    <li>✅ No Registration Needed</li>
+                    <li>✅ Works on All Devices</li>
+                    <li>✅ High Score Saving</li>
+                    <li>✅ Sound Effects</li>
+                    <li>✅ Multiple Themes</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>🎮 Free Games Hub © 2024 | Made with ❤️ | All games are free to play!</p>
+        </div>
+    </footer>
+
+    <script src="games.js"></script>
+</body>
+</html>
